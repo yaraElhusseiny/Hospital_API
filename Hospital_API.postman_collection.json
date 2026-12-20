@@ -1,0 +1,1337 @@
+{
+  "info": {
+    "name": "Hospital API",
+    "description": "Postman collection for the Hospital API (SW402 mini project). Set base_url and token in the collection variables. Run the requests in order on an empty database.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "0 - Authentication",
+      "item": [
+        {
+          "name": "Get token (200)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api_token/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api_token"
+              ]
+            },
+            "description": "Copy the token into the collection variable 'token'.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"username\": \"admin\",\n    \"password\": \"admin12345\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "1 - FBV (no rest framework)",
+      "item": [
+        {
+          "name": "FBV static data",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/FBV/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "FBV"
+              ]
+            },
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "get_all_patients",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/get_all_patients/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "get_all_patients"
+              ]
+            },
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "get_all_doctors",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/get_all_doctors/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "get_all_doctors"
+              ]
+            },
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "get_patient_by_name",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/get_patient_by_name/ali/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "get_patient_by_name",
+                "ali"
+              ]
+            },
+            "description": ""
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "2 - Doctors (ViewSet - admin only)",
+      "item": [
+        {
+          "name": "List doctors WITHOUT token (401)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/viewset/doctors/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "viewset",
+                "doctors"
+              ]
+            },
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "Create doctor 1 (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/viewset/doctors/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "viewset",
+                "doctors"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"Dr. Ahmed Samir\",\n    \"email\": \"ahmed.samir@hospital.com\",\n    \"specialization\": \"Cardiology\",\n    \"experience_years\": 10\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create doctor 2 (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/viewset/doctors/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "viewset",
+                "doctors"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"Dr. Mona Adel\",\n    \"email\": \"mona.adel@hospital.com\",\n    \"specialization\": \"Dermatology\",\n    \"experience_years\": 6\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create doctor duplicate name (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/viewset/doctors/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "viewset",
+                "doctors"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"Dr. Ahmed Samir\",\n    \"email\": \"ahmed.samir@hospital.com\",\n    \"specialization\": \"Cardiology\",\n    \"experience_years\": 10\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List doctors (200)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/viewset/doctors/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "viewset",
+                "doctors"
+              ]
+            },
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "Get doctor by id (200)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/viewset/doctors/1/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "viewset",
+                "doctors",
+                "1"
+              ]
+            },
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "Update doctor PUT (200)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/viewset/doctors/1/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "viewset",
+                "doctors",
+                "1"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"Dr. Ahmed Samir\",\n    \"email\": \"ahmed.samir@hospital.com\",\n    \"specialization\": \"Cardiology\",\n    \"experience_years\": 11\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Partial update PATCH (200)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/viewset/doctors/1/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "viewset",
+                "doctors",
+                "1"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"specialization\": \"Cardiology & Heart Surgery\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "3 - Patients (FBV @api_view)",
+      "item": [
+        {
+          "name": "Create patient ali - phone + email (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/FBV_get_post_patient/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "FBV_get_post_patient"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"ali\",\n    \"age\": 30,\n    \"gender\": \"Male\",\n    \"phone_number\": \"01010101010\",\n    \"email\": \"ali@gmail.com\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create patient mona - email only (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/FBV_get_post_patient/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "FBV_get_post_patient"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"mona\",\n    \"age\": 25,\n    \"gender\": \"Female\",\n    \"email\": \"mona@gmail.com\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create patient without phone and email (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/FBV_get_post_patient/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "FBV_get_post_patient"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"omar\",\n    \"age\": 40,\n    \"gender\": \"Male\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create patient duplicate phone (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/FBV_get_post_patient/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "FBV_get_post_patient"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"ali2\",\n    \"age\": 22,\n    \"gender\": \"Male\",\n    \"phone_number\": \"01010101010\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create patient wrong gender (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/FBV_get_post_patient/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "FBV_get_post_patient"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"sara\",\n    \"age\": 20,\n    \"gender\": \"F\",\n    \"phone_number\": \"01111111111\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List patients (200)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/FBV_get_post_patient/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "FBV_get_post_patient"
+              ]
+            },
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "Get patient by pk (200)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/FBV_getby_put_delete_patient/1/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "FBV_getby_put_delete_patient",
+                "1"
+              ]
+            },
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "Get patient not found (404)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/FBV_getby_put_delete_patient/999/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "FBV_getby_put_delete_patient",
+                "999"
+              ]
+            },
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "Update patient PUT (200)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/FBV_getby_put_delete_patient/1/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "FBV_getby_put_delete_patient",
+                "1"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"ali hassan\",\n    \"age\": 31,\n    \"gender\": \"Male\",\n    \"phone_number\": \"01010101010\",\n    \"email\": \"ali@gmail.com\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "4 - Appointments (FBV hospital APIs)",
+      "item": [
+        {
+          "name": "Book appointment ali + Dr. Ahmed (201 Pending)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/FBV_book_appointment/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "FBV_book_appointment"
+              ]
+            },
+            "description": "Watch the runserver terminal: the signal prints the email.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"patient\": 1,\n    \"doctor\": 1,\n    \"appointment_date\": \"2026-12-25T10:30:00\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Book same doctor same time (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/FBV_book_appointment/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "FBV_book_appointment"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"patient\": 2,\n    \"doctor\": 1,\n    \"appointment_date\": \"2026-12-25T10:30:00\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Book appointment mona + Dr. Mona (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/FBV_book_appointment/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "FBV_book_appointment"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"patient\": 2,\n    \"doctor\": 2,\n    \"appointment_date\": \"2026-12-26T12:00:00\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Book with wrong date format (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/FBV_book_appointment/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "FBV_book_appointment"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"patient\": 2,\n    \"doctor\": 1,\n    \"appointment_date\": \"25-12-2026\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Pending appointments (200)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/pending_appointments/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "pending_appointments"
+              ]
+            },
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "Complete before schedule (400)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/complete_appointment/1/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "complete_appointment",
+                "1"
+              ]
+            },
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "Schedule appointment 1 (200)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/schedule_appointment/1/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "schedule_appointment",
+                "1"
+              ]
+            },
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "Schedule again (400 not pending)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/schedule_appointment/1/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "schedule_appointment",
+                "1"
+              ]
+            },
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "Complete appointment 1 (200)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/complete_appointment/1/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "complete_appointment",
+                "1"
+              ]
+            },
+            "description": "Watch the terminal: the 'completed' email signal."
+          },
+          "response": []
+        },
+        {
+          "name": "Doctor patients (200)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/doctor_patients/1/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "doctor_patients",
+                "1"
+              ]
+            },
+            "description": ""
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "5 - Appointments (ViewSet)",
+      "item": [
+        {
+          "name": "List appointments WITHOUT token (401)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/viewset/appointments/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "viewset",
+                "appointments"
+              ]
+            },
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "List appointments (200)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/viewset/appointments/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "viewset",
+                "appointments"
+              ]
+            },
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "Create appointment (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/viewset/appointments/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "viewset",
+                "appointments"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"patient\": 1,\n    \"doctor\": 2,\n    \"appointment_date\": \"2026-12-27T09:00:00\",\n    \"status\": \"Pending\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get appointment (200)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/viewset/appointments/3/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "viewset",
+                "appointments",
+                "3"
+              ]
+            },
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "Update appointment PUT (200)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/viewset/appointments/3/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "viewset",
+                "appointments",
+                "3"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"patient\": 1,\n    \"doctor\": 2,\n    \"appointment_date\": \"2026-12-27T11:00:00\",\n    \"status\": \"Scheduled\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Change status PATCH (200)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/viewset/appointments/3/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "viewset",
+                "appointments",
+                "3"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"status\": \"Completed\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Wrong status (400)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/viewset/appointments/3/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "viewset",
+                "appointments",
+                "3"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"status\": \"Cancelled\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete appointment (204)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/viewset/appointments/3/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "viewset",
+                "appointments",
+                "3"
+              ]
+            },
+            "description": ""
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "6 - Delete",
+      "item": [
+        {
+          "name": "Delete patient mona - CASCADE (204)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/FBV_getby_put_delete_patient/2/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "FBV_getby_put_delete_patient",
+                "2"
+              ]
+            },
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "Delete doctor 2 (204)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/viewset/doctors/2/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "viewset",
+                "doctors",
+                "2"
+              ]
+            },
+            "description": ""
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "token",
+      "value": "paste-your-token-here"
+    }
+  ]
+}
